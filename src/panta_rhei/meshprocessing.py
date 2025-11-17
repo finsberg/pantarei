@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Optional, TypeAlias, Union
 
 import meshio
-import SVMTK as svmtk
+
 from dolfin import HDF5File, Mesh, MeshFunction, MeshValueCollection, XDMFFile
 from loguru import logger
 
@@ -55,6 +55,8 @@ def stl2mesh(
     assert isinstance(stlfiles, list), (
         "stlfiles should be list. (single surface may be wrapped as length 1 list)."
     )
+    import SVMTK as svmtk
+
     surfaces = [svmtk.Surface(str(stl)) for stl in stlfiles]
     if subdomain_map is not None:
         domain = svmtk.Domain(surfaces, subdomain_map)
