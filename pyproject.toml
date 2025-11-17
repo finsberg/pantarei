@@ -8,11 +8,14 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 classifiers = ["Programming Language :: Python :: 3"]
-dependencies = ["loguru", "sympy", "matplotlib", "meshio[all]", "numpy", "gmsh"]
+dependencies = ["loguru"]
 
 [build-system]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
+
+[project.optional-dependencies]
+extra = ["sympy", "matplotlib", "meshio[all]", "numpy", "gmsh"]
 
 [tool.pixi.workspace]
 channels = ["conda-forge/label/fenics-dev", "conda-forge", "jorgenriseth"]

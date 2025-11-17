@@ -7,7 +7,7 @@ for package in ["dolfin", "SVMTK"]:
     try:
         importlib.import_module(package)
     except ImportError:
-        raise ImportError(f"""
+        print(f"""
             Module {package} is not installed.
             Please install it before using panta_rhei.
             See README.md for more information.
